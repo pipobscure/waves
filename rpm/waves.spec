@@ -12,7 +12,7 @@
 
 Name:       waves
 Version:    %{gecko_version}
-Release:    3
+Release:    4
 Summary:    Web browser with a current Gecko engine
 License:    MPL-2.0 AND LGPL-2.1-only AND BSD-3-Clause
 
