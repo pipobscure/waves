@@ -76,6 +76,19 @@ the four RPMs (`libtpms`, `swtpm`, `vtpm-sailfish`, `linux-id`) from the
 [latest vtpm-sailfish release](https://github.com/pipobscure/vtpm-sailfish/releases/latest)
 in the same way as Waves. Security keys on USB work without it.
 
+## Password managers
+
+Waves can keep logins in a password manager web app instead of saving them
+itself. Add the password manager to the app grid, then enter its address
+under **Settings → Password manager**. The browser and every web app then
+fill logins from it and offer to save new ones to it. When it is locked,
+Waves shows it so you can unlock it: either when you tap a login field, or
+only when you pick its name among the keyboard's suggestions, as you choose
+in the settings.
+
+The password manager has to support Waves' small credential provider
+protocol, described in [doc/credential-provider.md](doc/credential-provider.md).
+
 ## How it fits together
 
 Waves is built from Jolla's work on bringing Gecko ESR 153 to the Sailfish
