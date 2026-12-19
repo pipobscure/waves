@@ -43,6 +43,16 @@ cat > "$OBJDIR/waves-config.h" <<CONFIG
 #define MOZ_EMBED_CACHE_CLEAN_MARKER "/var/lib/_WAVES_CACHE_CLEAN_"
 CONFIG
 
+# A compiler cache, so that a topic branch's worktree, which builds in an
+# objdir of its own, reuses what other worktrees compiled: sccache leaves the
+# source and object directories out of what it compares.
+sccache=$(command -v sccache || echo "$HOME/.cargo/bin/sccache")
+if [ -x "$sccache" ]; then
+    export SCCACHE_BASEDIRS="$GECKO_SRC:$OBJDIR"
+else
+    sccache=
+fi
+
 mozconfig=$OBJDIR/mozconfig
 {
     cat "$GECKO_SRC/embedding/embedlite/config/mozconfig.merqtxulrunner" |
@@ -62,6 +72,7 @@ ac_add_options --disable-install-strip
 ac_add_options --disable-elf-hack
 ac_add_options --enable-linker=lld
 ac_add_options --with-libclang-path=/usr/lib
+${sccache:+ac_add_options --with-ccache=$sccache}
 
 # Libraries the phone has new enough versions of. NSPR, NSS, SQLite and ICU
 # are older on Sailfish 5.x than ESR 153 needs, so Gecko bundles its own.
