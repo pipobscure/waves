@@ -22,7 +22,8 @@ Waves.
   happens:
   - when the person taps a login field (once per page), or
   - only when the person picks the provider's name, which the keyboard
-    offers among its suggestions (🔑 *name*) for a username field.
+    offers among its suggestions (🔑 *name*) for a username or password
+    field, with or without a form around it.
 
   The keyboard offers that suggestion with either setting. Picking it fills
   the form of the field the person is in. If the person goes back without
