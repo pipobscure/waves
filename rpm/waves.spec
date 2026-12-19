@@ -208,6 +208,9 @@ install -D -m 644 data/50-waves.conf "$R%{_userunitdir}/user-session.target.d/50
 
 %post
 touch /var/lib/_WAVES_CACHE_CLEAN_ || :
+# The sandboxed booster keeps the previous binary loaded, and every browser
+# window and web app it starts would run that: start it again.
+systemctl-user try-restart booster-silica-qt5@waves.service || :
 
 %postun
 if [ "$1" -eq 0 ]; then
