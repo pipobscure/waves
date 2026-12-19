@@ -30,6 +30,8 @@ What works:
   and logins, its own icon and name from the site's manifest, and works
   offline where the site supports it. Swipe right to go back.
 - Default search engines (Bing, DuckDuckGo, Ecosia, Google, Qwant, Yahoo)
+- **Password managers**: logins can be kept in a password manager web app
+  instead of the browser (see [Password managers](#password-managers))
 
 Known limitations:
 
